@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMU'USFA™ | Building Legacy. Creating Excellence.</title>
+
+  <!-- Google Fonts: Playfair Display (Headings) & Montserrat (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    :root {
+      --black: #000000;
+      --dark: #0a0a0c;
+      --card: #111115;
+      --gold: #d4af37;
+      --gold-light: #f4d06f;
+      --gold-dim: rgba(212, 175, 55, 0.25);
+      --white: #ffffff;
+      --muted: #b8b8c2;
+      --accent-blue: #1e90ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      background-color: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Playfair Display", serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), #aa820a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1.5px solid transparent;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--black);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-outline {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    /* ===== NAVBAR ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Playfair Display", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo i {
+      color: var(--gold);
+      font-size: 1.3rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      color: var(--gold);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 0 80px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.16), transparent 55%),
+        linear-gradient(180deg, #000000 0%, #0b0b0e 100%);
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border: 1px solid var(--gold-dim);
+      border-radius: 50px;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 24px;
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-pillars {
+      font-size: 0.92rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 56px;
+    }
+
+    .section-header span {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* ===== BRAND VALUES ===== */
+    .values-section {
+      background: var(--dark);
+      border-top: 1px solid var(--gold-dim);
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .value-card {
+      background: var(--card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+    }
+
+    .value-card i {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .value-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .value-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ===== BRAND FAMILY (DIVISIONS) ===== */
+    .divisions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .division-card {
+      background: linear-gradient(160deg, #141418 0%, #0a0a0c 100%);
+      border: 1px solid var(--gold-dim);
+      border-radius: 16px;
+      padding: 28px 22px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .division-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.12);
+    }
+
+    .division-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.45rem;
+      color: var(--gold);
+    }
+
+    .division-card h3 {
+      font-size: 1.08rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+    }
+
+    .division-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* ===== CASES & TECH ACCESSORIES HIGHLIGHT ===== */
+    .accessories-section {
+      background:
+        radial-gradient(circle at 85% 50%, rgba(30, 144, 255, 0.12), transparent 45%),
+        var(--dark);
+      border-top: 1px solid var(--gold-dim);
+      border-bottom: 1px solid var(--gold-dim);
+    }
+
+    .accessories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid rgba(30, 144, 255, 0.35);
+      border-radius: 14px;
+      padding: 26px 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .product-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+    }
+
+    .product-card i {
+      font-size: 2rem;
+      color: var(--accent-blue);
+      margin-bottom: 12px;
+    }
+
+    .product-card h3 {
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .product-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .info-box i {
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .info-box h4 {
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .info-box p, .info-box a {
+      font-size: 0.95rem;
+      color: var(--white);
+    }
+
+    .contact-form {
+      background: var(--card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-dim);
+      background: #070709;
+      color: var(--white);
+      font-family: "Montserrat", sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+
+    #formStatus {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #050507;
+      border-top: 1px solid var(--gold-dim);
+      padding: 40px 0 28px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .footer-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .copyright {
+      font-size: 0.82rem;
+      color: #7a7a85;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        width: 100%;
+        background: #070709;
+        padding: 24px 0;
+        text-align: center;
+        border-bottom: 1px solid var(--gold-dim);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">
+          <i class="fa-solid fa-crown"></i>
+          <span class="gold-text">AMU'USFA™</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#values">Values</a></li>
+          <li><a href="#divisions">Brand Family</a></li>
+          <li><a href="#accessories">Cases & Tech</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <i class="fa-solid fa-crown"></i> A Global Brand of Excellence
+      </div>
+      <h1 class="gold-text">AMU'USFA™</h1>
+      <p class="hero-tagline">Building Legacy. Creating Excellence.</p>
+      <p class="hero-pillars">Innovation &nbsp;•&nbsp; Quality &nbsp;•&nbsp; Global Impact</p>
+      <div class="hero-actions">
+        <a href="#divisions" class="btn btn-gold">
+          Explore Brand Family <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="#contact" class="btn btn-outline">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BRAND VALUES ===== -->
+  <section id="values" class="values-section">
+    <div class="container">
+      <div class="section-header">
+        <span>Who We Are</span>
+        <h2 class="gold-text">Our Brand Values</h2>
+        <p>Driven by a clear vision: Dream Bigger. Build Greater.</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <i class="fa-solid fa-gem"></i>
+          <h3>Excellence</h3>
+          <p>Delivering premium standards across every product and service.</p>
+        </div>
+        <div class="value-card">
+          <i class="fa-solid fa-lightbulb"></i>
+          <h3>Innovation</h3>
+          <p>Embracing technology and modern solutions for the future.</p>
+        </div>
+        <div class="value-card">
+          <i class="fa-solid fa-shield-halved"></i>
+          <h3>Integrity</h3>
+          <p>Building trust through honesty, transparency, and respect.</p>
+        </div>
+        <div class="value-card">
+          <i class="fa-solid fa-handshake"></i>
+          <h3>Partnership</h3>
+          <p>Growing together with customers, communities, and partners.</p>
+        </div>
+        <div class="value-card">
+          <i class="fa-solid fa-chart-line"></i>
+          <h3>Sustainable Growth</h3>
+          <p>Creating lasting value with a global mindset.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BRAND FAMILY / DIVISIONS ===== -->
+  <section id="divisions">
+    <div class="container">
+      <div class="section-header">
+        <span>Ecosystem</span>
+        <h2 class="gold-text">AMU'USFA™ Brand Family</h2>
+        <p>Ten dynamic divisions united under one vision of innovation, quality, and impact.</p>
+      </div>
+      <div class="divisions-grid">
+        <div class="division-card">
+          <div class="division-icon"><i class="fa-solid fa-brain"></i></div>
+          <h3>AMU'USFA AI™</h3>
+          <p>Artificial Intelligence — Think Smarter</p>
+        </div>
+        <div class="division-card">
+          <div class="division-icon"><i class="fa-solid fa-chart-candlestick"></i></div>
+          <h3>AMU'USFA TRADING™</h3>
+          <p>Financial Education &amp; Trading — Trade Better</p>
+        </div>
+        <div class="division-card">
+          <div class="division-icon"><i class="fa-solid fa-shirt"></i></div>
+          <h3>AMU'USFA PRINT™</h3>
+          <p>Fashion &amp; Print on Demand — Wear Unique</p>
+        </div>
+        <div class="division-card">
+          <div class="division-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+          <h3>AMU'USFA SHOPPING™</h3>
+          <p>E-Commerce &amp; Retail — Shop Global</p>
+        </div>
+        <div class="division-card">
+          <div class="division-icon"><i class="fa-solid fa-car"></i></div>
+          <h3>AMU'USFA AUTOMOTIVE™</h3>
+          <p>Luxury Vehicles — Drive Luxury</p>
+        </div>
+        <div class="division-card">
+          <div class="division-icon"><i class="fa-solid fa-headphones"></i></div>
+          <h3>AMU'USFA MUSIC™</h3>
+          <p>Music &amp; Entertainment — Feel the Vibe</p>
+        </div>
+        <div class="division-card">
+          <div class="division-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3>AMU'USFA TECHNOLOGY™</h3>
+          <p>Tech &amp; Innovation — Build the Future</p>
+        </div>
+        <div class="division-card">
+          <div class="division-icon"><i class="fa-solid fa-circle-play"></i></div>
+          <h3>AMU'USFA DIGITAL™</h3>
+          <p>Digital Services — Go Digital</p>
+        </div>
+        <div class="division-card">
+          <div class="division-icon"><i class="fa-solid fa-futbol"></i></div>
+          <h3>AMU'USFA FC™</h3>
+          <p>Football &amp; Sports — Play United</p>
+        </div>
+        <div class="division-card">
+          <div class="division-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <h3>AMU'USFA ACADEMY™</h3>
+          <p>Education &amp; Training — Learn &amp; Grow</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CASES & TECH ACCESSORIES ===== -->
+  <section id="accessories" class="accessories-section">
+    <div class="container">
+      <div class="section-header">
+        <span>Featured Store</span>
+        <h2 class="gold-text">AMU'USFA Cases &amp; Tech Accessories</h2>
+        <p>Protect Your Style — Premium quality, stylish designs, and nationwide delivery.</p>
+      </div>
+      <div class="accessories-grid">
+        <div class="product-card">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+          <h3>Custom Phone Cases</h3>
+          <p>Personalized designs tailored to match your identity.</p>
+        </div>
+        <div class="product-card">
+          <i class="fa-solid fa-laptop"></i>
+          <h3>Laptop Sleeves</h3>
+          <p>Sleek, protective sleeves for everyday work and travel.</p>
+        </div>
+        <div class="product-card">
+          <i class="fa-solid fa-plug"></i>
+          <h3>Tech Accessories</h3>
+          <p>Reliable chargers, earbuds, cables, and smart essentials.</p>
+        </div>
+        <div class="product-card">
+          <i class="fa-solid fa-shield"></i>
+          <h3>Shockproof Cases</h3>
+          <p>Strong protection built to keep your devices safe.</p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 36px;">
+        <a
+          href="https://wa.me/2348168735866?text=Hello%20AMU'USFA%2C%20I%20would%20like%20to%20order%20or%20make%20an%20inquiry."
+          target="_blank"
+          rel="noopener"
+          class="btn btn-gold"
+        >
+          <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span>Get In Touch</span>
+        <h2 class="gold-text">Contact AMU'USFA™</h2>
+        <p>Have a question, partnership idea, or order? Reach out to us directly.</p>
+      </div>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <div class="info-box">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <h4>Email Address</h4>
+              <a href="mailto:amuusfaofficial@gmail.com">amuusfaofficial@gmail.com</a>
+            </div>
+          </div>
+          <div class="info-box">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <h4>Phone / WhatsApp</h4>
+              <a href="tel:+2348168735866">08168735866</a>
+            </div>
+          </div>
+          <div class="info-box">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <h4>Office Address</h4>
+              <p>Jimeta, Yola North, Adamawa State, Nigeria</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="How can we help you?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center;">
+            Send Message <i class="fa-solid fa-paper-plane"></i>
+          </button>
+          <p id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand gold-text">AMU'USFA™</div>
+      <p class="footer-sub">Building Legacy. Creating Excellence. | @amuusfa</p>
+      <div class="social-links">
+        <a href="mailto:amuusfaofficial@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://wa.me/2348168735866" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="tel:+2348168735866" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+      </div>
+      <p class="copyright">
+        &copy; <span id="year"></span> AMU'USFA™. All Rights Reserved. | Jimeta, Yola North, Adamawa State, Nigeria.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    // Close menu when clicking a link on mobile
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Contact form -> Opens email client with filled message
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      const subject = encodeURIComponent(`New Inquiry from ${name} - AMU'USFA Website`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+
+      formStatus.textContent = "Opening your email app to send the message...";
+      window.location.href = `mailto:amuusfaofficial@gmail.com?subject=${subject}&body=${body}`;
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
